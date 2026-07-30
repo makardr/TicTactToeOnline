@@ -1,7 +1,7 @@
 import {createBrowserRouter, RouterProvider} from 'react-router-dom';
 import MainScreen from "./routes/MainScreen";
 import Root from "./routes/Root";
-import UserProfile from "./routes/UserProfile";
+import {UserProfile} from "./routes/UserProfile";
 import GameScreen from "./routes/GameScreen";
 
 const router = createBrowserRouter([

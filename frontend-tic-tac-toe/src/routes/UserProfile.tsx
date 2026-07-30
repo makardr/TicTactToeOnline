@@ -1,6 +1,6 @@
 ﻿import {useNavigate} from "react-router-dom";
 
-export default function UserProfile() {
+export function UserProfile() {
     const navigate = useNavigate();
     const handleClick = () => {
         navigate("/");

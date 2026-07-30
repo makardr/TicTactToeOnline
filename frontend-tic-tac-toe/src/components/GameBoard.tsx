@@ -1,35 +1,28 @@
-﻿interface GameBoardProps {
-    board: (string|null)[];
-    changeBoard: (value: (string|null)[]) => void;
-    currentPlayer: string;
-    changeCurrentPlayer: () => void;
+﻿import postData from "./hooks/postData";
+import movePostRequest from "./response/movePostRequest";
+
+interface GameBoardProps {
+    board: (string | null)[];
+    trigger: () => Promise<void>;
 }
 
+const numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 
-export default function GameBoard({board, changeBoard, currentPlayer, changeCurrentPlayer}: GameBoardProps) {
+export default function GameBoard({board, trigger}: GameBoardProps) {
     const handleCellButtonClick = (location: number) => {
         console.log(`Cell ${location} clicked!`);
-        if (board[location] !== null) return;
-
-        const next = [...board];
-        next[location] = currentPlayer;
-
-        changeBoard(next);
-        changeCurrentPlayer();
-
+        const request: movePostRequest = {move: location}
+        postData("http://localhost:5094/makemove", request).then(async () => {
+            await trigger();
+        }).catch((error) => console.error(error));
     }
 
     return (
         <div className={"grid-container"}>
-            <button className={"cell-button"} onClick={() => handleCellButtonClick(0)}>{board[0]}</button>
-            <button className={"cell-button"} onClick={() => handleCellButtonClick(1)}>{board[1]}</button>
-            <button className={"cell-button"} onClick={() => handleCellButtonClick(2)}>{board[2]}</button>
-            <button className={"cell-button"} onClick={() => handleCellButtonClick(3)}>{board[3]}</button>
-            <button className={"cell-button"} onClick={() => handleCellButtonClick(4)}>{board[4]}</button>
-            <button className={"cell-button"} onClick={() => handleCellButtonClick(5)}>{board[5]}</button>
-            <button className={"cell-button"} onClick={() => handleCellButtonClick(6)}>{board[6]}</button>
-            <button className={"cell-button"} onClick={() => handleCellButtonClick(7)}>{board[7]}</button>
-            <button className={"cell-button"} onClick={() => handleCellButtonClick(8)}>{board[8]}</button>
+            {numbers.map((number) => (
+                <button key={number} className={"cell-button"}
+                        onClick={() => handleCellButtonClick(number)}>{board[number]}</button>
+            ))}
         </div>
     );
 }
