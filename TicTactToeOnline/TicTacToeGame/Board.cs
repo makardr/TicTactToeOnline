@@ -33,6 +33,11 @@ public class Board
         return GetBoardState.ToResponse(_board);
     }
 
+    public bool IsFull()
+    {
+        return _board.Any(c => c.Get() == CellValue.Empty);
+    }
+
     public void SetCell(int index, CellValue value)
     {
         _board[index].Set(value);
@@ -56,7 +61,6 @@ public class Board
         }
     }
 
-    //Return winner instead or draw 
     public bool CheckWinCondition()
     {
         var winCondition = false;
@@ -70,12 +74,13 @@ public class Board
                     winCondition = false;
                     break;
                 }
+
                 winCondition = _board[cell].Get() == firstCellValue;
                 if (!winCondition) break;
             }
+
             if (!winCondition) continue;
             break;
-
         }
 
         return winCondition;

@@ -13,8 +13,8 @@ public static class GameEndpoint
         app.MapGetCurrentPlayerEndpoint();
         // app.MapCheckWinCondition();
     }
-    
-    
+
+
     //Get
     private static void MapGetBoardStateEndpoint(this IEndpointRouteBuilder app)
     {
@@ -25,7 +25,7 @@ public static class GameEndpoint
             return gameState;
         }).WithName("GetBoardState");
     }
-    
+
     private static void MapGetCurrentPlayerEndpoint(this IEndpointRouteBuilder app)
     {
         app.MapGet("/getcurrentplayer", (Game game) => game.GetCurrentPlayer()).WithName("GetCurrentPlayer");
@@ -38,25 +38,43 @@ public static class GameEndpoint
     //         return game.IsGameOver();
     //     }).WithName("CheckWinCondition");
     // }
-    
-    
+
+
     //Post
     private static void MapMakeMoveEndpoint(this IEndpointRouteBuilder app)
     {
         app.MapPost("/makemove", (PostMove move, Game game) =>
         {
             Console.WriteLine($"Acquired move: {move.Move}");
-            game.MakeMove(move.Move);
-            
+            if (!game.IsGameOver)
+            {
+                var turnResult = game.ProgressTurn(move.Move);
+                if (turnResult == TurnResult.Continue)
+                {
+                    Console.WriteLine($"Game progressed: {move.Move}");
+                }
+                else if (turnResult == TurnResult.Draw)
+                {
+                    Console.WriteLine($"Game ended on draw");
+                }
+                else if (turnResult == TurnResult.Win)
+                {
+                    Console.WriteLine($"Game ended, winner is : {(CellValue)game.GetCurrentPlayer()}");
+                }
+                else if (turnResult == TurnResult.InvalidMove)
+                {
+                    Console.WriteLine($"Invalid move: {move.Move}");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Game already  ended");
+            }
         }).WithName("MakeMove");
     }
 
     private static void MapResetGameEndpoint(this IEndpointRouteBuilder app)
     {
-        app.MapPost("/resetgame", (Game game) =>
-        {
-            game.ResetGame();
-        }).WithName("ResetGame"); 
+        app.MapPost("/resetgame", (Game game) => { game.ResetGame(); }).WithName("ResetGame");
     }
-    
 }

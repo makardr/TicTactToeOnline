@@ -4,12 +4,39 @@ public class Game
 {
     private readonly Board _board = new Board();
     private CellValue _currentPlayer;
-    private bool _winCondition = false;
+    public bool IsGameOver = false;
 
     public Game()
     {
         _currentPlayer = CellValue.X;
     }
+    
+    public TurnResult ProgressTurn(int cellIndex)
+    {
+        if (IsGameOver)
+            return TurnResult.GameAlreadyOver;
+
+        if (!TryMove(cellIndex))
+        {
+            return TurnResult.InvalidMove;
+        }
+
+        if (_board.CheckWinCondition())
+        {
+            IsGameOver = true;
+            return TurnResult.Win;
+        }
+
+        if (_board.IsFull())
+        {
+            IsGameOver = true;
+            return TurnResult.Draw;
+        }
+
+        ChangePlayer();
+        return TurnResult.Continue;
+    }
+
 
     public int GetCurrentPlayer()
     {
@@ -20,27 +47,16 @@ public class Game
     {
         return _board.GetBoard();
     }
-
-    public void MakeMove(int index)
+    
+    private bool TryMove(int index)
     {
-        _board.SetCell(index, _currentPlayer);
-        _winCondition = _board.CheckWinCondition();
-        if (!_winCondition)
+        if (_board.IsCellFree(index))
         {
-            ChangePlayer();
+            _board.SetCell(index, _currentPlayer);
+            return true;
         }
-    }
 
-    public (bool, CellValue) IsGameOver()
-    {
-        if (_winCondition)
-        {
-            return (_winCondition, _currentPlayer);
-        }
-        else
-        {
-            return (_winCondition, CellValue.Empty);
-        }
+        return false;
     }
 
     private void ChangePlayer()
@@ -57,5 +73,6 @@ public class Game
     {
         _board.ClearBoard();
         _currentPlayer = CellValue.X;
+        IsGameOver = false;
     }
 }
