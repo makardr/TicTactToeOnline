@@ -1,4 +1,4 @@
-﻿namespace TicTactToeOnline.TicTacToeGame;
+﻿namespace TicTactToeOnline.TicTacToeGame.enums;
 
 public enum CellValue
 {

@@ -1,5 +1,6 @@
 ﻿using TicTactToeOnline.Response;
 using TicTactToeOnline.TicTacToeGame;
+using TicTactToeOnline.TicTacToeGame.enums;
 
 namespace TicTactToeOnline.Endpoints;
 
@@ -49,21 +50,25 @@ public static class GameEndpoint
             if (!game.IsGameOver)
             {
                 var turnResult = game.ProgressTurn(move.Move);
-                if (turnResult == TurnResult.Continue)
+                switch (turnResult)
                 {
-                    Console.WriteLine($"Game progressed: {move.Move}");
-                }
-                else if (turnResult == TurnResult.Draw)
-                {
-                    Console.WriteLine($"Game ended on draw");
-                }
-                else if (turnResult == TurnResult.Win)
-                {
-                    Console.WriteLine($"Game ended, winner is : {(CellValue)game.GetCurrentPlayer()}");
-                }
-                else if (turnResult == TurnResult.InvalidMove)
-                {
-                    Console.WriteLine($"Invalid move: {move.Move}");
+                    case TurnResult.Continue:
+                        Console.WriteLine($"Game progressed: {move.Move}");
+                        break;
+                    case TurnResult.Draw:
+                        Console.WriteLine("Game ended on a draw");
+                        break;
+                    case TurnResult.Win:
+                        Console.WriteLine($"Game ended, winner is : {(CellValue)game.GetCurrentPlayer()}");
+                        break;
+                    case TurnResult.InvalidMove:
+                        Console.WriteLine($"Invalid move: {move.Move}");
+                        break;
+                    case TurnResult.GameAlreadyOver:
+                        Console.WriteLine("Game already over:");
+                        break;
+                    default:
+                        throw new ArgumentOutOfRangeException();
                 }
             }
             else

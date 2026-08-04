@@ -1,4 +1,6 @@
-﻿namespace TicTactToeOnline.TicTacToeGame;
+﻿using TicTactToeOnline.TicTacToeGame.enums;
+
+namespace TicTactToeOnline.TicTacToeGame;
 
 public class Game
 {

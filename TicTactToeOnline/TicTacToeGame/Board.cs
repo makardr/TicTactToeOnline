@@ -1,4 +1,5 @@
 ﻿using TicTactToeOnline.Response;
+using TicTactToeOnline.TicTacToeGame.enums;
 
 namespace TicTactToeOnline.TicTacToeGame;
 
@@ -35,7 +36,7 @@ public class Board
 
     public bool IsFull()
     {
-        return _board.Any(c => c.Get() == CellValue.Empty);
+        return _board.All(c => c.Get() != CellValue.Empty);
     }
 
     public void SetCell(int index, CellValue value)
