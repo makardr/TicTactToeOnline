@@ -12,7 +12,7 @@ export default function GameScreen() {
     const boardDefaultState = [null, null, null, null, null, null, null, null, null];
     const navigate = useNavigate();
     const [isGameOver, setIsGameOver] = useState(false);
-    const [board, setBoard] = useState<string[] | null[]>(boardDefaultState)
+    const [board, setBoard] = useState<(string | null)[]>(boardDefaultState)
     const [currentPlayer, setCurrentPlayer] = useState("X");
     const {
         data,
