@@ -12,9 +12,54 @@ public static class GameEndpoint
         app.MapMakeMoveEndpoint();
         app.MapResetGameEndpoint();
         app.MapGetCurrentPlayerEndpoint();
+        app.MapProgressGameEndpoint();
         // app.MapCheckWinCondition();
     }
 
+    record ProgressGameResponse(TurnResult Result, CellValue? Winner = null);
+    
+    private static void MapProgressGameEndpoint(this IEndpointRouteBuilder app)
+    {
+        app.MapPost("/progressgame", (PostMove move, Game game) =>
+        {
+            Console.WriteLine($"Acquired move: {move.Move}");
+
+            if (game.IsGameOver)
+            {
+                Console.WriteLine("Game already ended");
+                return Results.Ok(new ProgressGameResponse(TurnResult.GameAlreadyOver));
+            }
+
+            var turnResult = game.ProgressTurn(move.Move);
+
+            switch (turnResult)
+            {
+                case TurnResult.Continue:
+                    Console.WriteLine($"Game progressed: {move.Move}");
+                    return Results.Ok(new ProgressGameResponse(turnResult));
+
+                case TurnResult.Draw:
+                    Console.WriteLine("Game ended on a draw");
+                    return Results.Ok(new ProgressGameResponse(turnResult));
+
+                case TurnResult.Win:
+                    var winner = (CellValue)game.GetCurrentPlayer();
+                    Console.WriteLine($"Game ended, winner is: {winner}");
+                    return Results.Ok(new ProgressGameResponse(turnResult, winner));
+
+                case TurnResult.InvalidMove:
+                    Console.WriteLine($"Invalid move: {move.Move}");
+                    return Results.Ok(new ProgressGameResponse(turnResult));
+
+                case TurnResult.GameAlreadyOver:
+                    Console.WriteLine("Game already over");
+                    return Results.Ok(new ProgressGameResponse(turnResult));
+
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+        }).WithName("ProgressGame");
+    }
 
     //Get
     private static void MapGetBoardStateEndpoint(this IEndpointRouteBuilder app)
@@ -26,6 +71,8 @@ public static class GameEndpoint
             return gameState;
         }).WithName("GetBoardState");
     }
+    
+    
 
     private static void MapGetCurrentPlayerEndpoint(this IEndpointRouteBuilder app)
     {

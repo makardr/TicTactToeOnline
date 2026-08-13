@@ -6,6 +6,7 @@ import transformBoardResponse from "../components/util/transformBoardResponse";
 import useFetch from "../components/hooks/useFetch";
 import boardGetResponse from "../components/response/boardGetResponse";
 import postData from "../components/hooks/postData";
+import {TestComponent} from "../components/TestComponent";
 
 
 export default function GameScreen() {
@@ -68,7 +69,7 @@ export default function GameScreen() {
             <GameBoard board={board} trigger={fetchBoardStateTrigger}/>
             <button className="generic-button" onClick={returnClick}>Go back</button>
             <button className="generic-button" onClick={handleGameOverClick}>Game over</button>
-            {/*<button className="generic-button" onClick={handleFetchClick}>Fetch data</button>*/}
+            <TestComponent />
             <GameOverModal isOpen={isGameOver} playerWon={currentPlayer} onRestart={() => handleGameRestart()}/>
         </div>
     );

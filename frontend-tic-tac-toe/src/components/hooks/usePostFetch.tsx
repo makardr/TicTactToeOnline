@@ -10,7 +10,7 @@ interface UsePostResult<TRequest, TResponse> extends MutationState<TResponse> {
     trigger: (payload: TRequest) => Promise<TResponse | undefined>;
 }
 
-export default function usePost<TRequest, TResponse>(url: string): UsePostResult<TRequest, TResponse> {
+export default function usePostFetch<TRequest, TResponse>(url: string): UsePostResult<TRequest, TResponse> {
     const [state, setState] = useState<MutationState<TResponse>>({
         data: null,
         loading: false,
